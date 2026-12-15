@@ -13,14 +13,14 @@ author:
     github: yunpeng-cui
 categories: [Machine Learning, LLM, Agent, Kubernetes]
 image: cover.jpg
-image-alt: "A glowing red line showing Verstappen's win probability rising lap by lap at the 2024 São Paulo Grand Prix, ending at a red and white race car, under the title F1 WhyLap."
+image-alt: "A glowing red line showing Kimi Antonelli's win probability lap by lap at the 2026 Spanish Grand Prix, jumping sharply on lap 15 and ending at a red and white race car, under the title F1 WhyLap."
 other-links:
   - text: Code on GitHub
     icon: github
     href: https://github.com/yunpeng-cui/ac215_F1WhyLap
 ---
 
-At the 2024 São Paulo Grand Prix, Max Verstappen started 17th on a wet track. After the first lap, our model gave him a 2% chance of winning. By the final lap, it was 94%. Live coverage tells you who is leading at every moment, but rarely why the race is turning. Was it the rain, the tyres, a safety car? F1 WhyLap is our attempt to answer that question for every driver, on every lap.
+On lap 14 of the 2026 Spanish Grand Prix in Madrid, Kimi Antonelli was second, with about a one-in-four chance of winning. On the next lap he pitted under a virtual safety car and dropped to third. Our model saw it differently: his chance of winning jumped to 76%. He took the lead on lap 48 and won. Live coverage tells you who is leading, but rarely why the race is turning. F1 WhyLap is our attempt to answer that for every driver, on every lap.
 
 ## What F1 WhyLap does
 
@@ -30,7 +30,7 @@ Once the race starts, those chances move every lap. Watch a Grand Prix live, or 
 
 The part we care about most is the reason behind each move. Click on a driver at any lap, and the Why panel tells you in a sentence or two what changed. If you still have questions, you can ask the Race Agent.
 
-![Race Replay at lap 43 of the 2024 São Paulo Grand Prix.](replay.png){fig-alt="Screenshot of the Race Replay page at lap 43 of the 2024 São Paulo Grand Prix: the running order with each driver's win chance, a win probability chart where Verstappen's line jumps to 72.5%, a track map, and the Why panel below."}
+![Race Replay at lap 15 of the 2026 Spanish Grand Prix.](replay.png){fig-alt="Screenshot of the Race Replay page at lap 15 of the 2026 Spanish Grand Prix: the running order with each driver's win chance, a win probability chart where Antonelli's line jumps to 76.2%, a track map, and the Why panel below."}
 
 ## Where the numbers come from
 
@@ -46,13 +46,13 @@ We containerized our data pipeline using Docker, built a FastAPI backend and Rea
 
 A probability on its own is just a number. To explain it, we use SHAP, a standard method that splits a prediction into the part each input contributed. Our model looks at dozens of inputs, so we group them into a handful of factors a fan would recognise, like track position, tyres, weather and so on. Then we turn the biggest ones into a sentence.
 
-Take lap 43 at the 2024 São Paulo Grand Prix. Verstappen's chance of winning jumps from 18% to 73%. The Why panel says moving from second to first added 22 points. His tyre and pit-stop situation, on 11-lap-old intermediates, added another 15. His starting spot and team form still took off 7.
+Take lap 15 in Madrid. Antonelli's chance of winning jumps from 26% to 76%, even though he has just lost a place. The Why panel says his completed pit stop and fresh hard tyres added 78 points, because Norris, still in front, has yet to stop. Dropping from second to third took off 7, and changes among his rivals took back another 24.
 
-![The Why panel at lap 43 in São Paulo: each bar is one reason, and together they add up to the change.](why-panel.png){fig-alt="The Why panel for Verstappen at lap 43 of the 2024 São Paulo Grand Prix: his chance rises from 18.1% to 72.5%, with bars for each reason, including plus 22.2 points for moving to P1, plus 14.7 for tyres and pit stops, and minus 6.8 for starting spot and team form."}
+![The Why panel at lap 15 in Madrid: each bar is one reason, and together they add up to the change.](why-panel.png){fig-alt="The Why panel for Antonelli at lap 15 of the 2026 Spanish Grand Prix: his chance rises from 25.6% to 76.2%, with bars for each reason, including plus 77.5 points for tyre age and pit stops, minus 6.8 for dropping from P2 to P3, and minus 10.3, 7.6 and 6.2 for changes among other cars."}
 
 ## Ask the race, without spoilers
 
-Sometimes you have your own question, like "Why did Ocon's chances collapse?" The Race Agent answers in plain English. It is a language model that works only through a set of read-only tools, which look up the same predictions, laps and explanations the app shows. It never invents a number.
+Sometimes you have your own question, like "Why did Antonelli's chances jump on lap 15?" The Race Agent answers in plain English. It is a language model that works only through a set of read-only tools, which look up the same predictions, laps and explanations the app shows. It never invents a number.
 
 Replays raise a problem: if you are watching lap 30, the Agent must not tell you who wins. Telling a language model "don't spoil the ending" is not reliable, so we don't rely on it. Every tool checks which lap you have reached before it returns anything. Later laps never reach the model, so the model cannot reveal them.
 
@@ -73,6 +73,6 @@ Our in-race model reduced prediction error by approximately 40%. Our pre-race mo
 
 ## Impact
 
-One of our motivations behind building WhyLap was to make Formula 1 more accessible to audiences with different levels of familiarity with the sport. Newer fans can better understand how tyre strategies, pit stops and overtakes influence race outcomes, while experienced fans can revisit historical races without spoilers and identify critical turning points.
+We built WhyLap to make Formula 1 easier to follow, whatever your level. Newer fans can see how tyre strategy, pit stops and overtakes shape a result. Experienced fans can rewatch old races without spoilers and find the turning points.
 
-Going back to our example in Brazil, how did a driver starting 17th on the grid go from having a 2% probability of winning to 94%? WhyLap allows us to break down this change lap by lap and understand how individual decisions and developments across the track collectively contributed to this remarkable comeback.
+Going back to Madrid: on lap 15, Antonelli had just dropped to third, yet WhyLap already made him the favourite, 33 laps before he took the lead. That is the moment WhyLap is built to catch, and to explain.
